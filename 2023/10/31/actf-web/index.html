@@ -33,61 +33,123 @@
 
 <body id="bodyx">
     <main class="site-main">
-        <div class="hd posts">
-    <div class="post-topbar">
-        <a href="/" class="back-link">← 返回</a>
-        <button type="button" id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">
-            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"></circle>
-                <line x1="12" y1="2" x2="12" y2="4.5"></line>
-                <line x1="12" y1="19.5" x2="12" y2="22"></line>
-                <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
-                <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
-                <line x1="2" y1="12" x2="4.5" y2="12"></line>
-                <line x1="19.5" y1="12" x2="22" y2="12"></line>
-                <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
-                <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
-            </svg>
-            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-        </button>
+        <header class="site-topbar">
+    <div class="hd topbar-inner">
+        <a href="/" class="brand-wordmark">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>Squirt1e</span>
+        </a>
+
+        <nav class="header-nav" aria-label="主导航">
+            <a class="nav-link" href="/">文章</a>
+            
+                
+                
+                
+                <a class="nav-link" href="/about">关于</a>
+            
+                
+                
+                
+                <a class="nav-link" href="https://github.com/yuebusao" target="_blank" rel="noopener noreferrer">GitHub</a>
+            
+
+            
+            <button type="button" id="search-toggle" class="search-trigger" title="搜索文章 (/)" aria-label="搜索文章" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7.5"></circle>
+                    <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+                </svg>
+                <kbd>/</kbd>
+            </button>
+            
+
+            <button type="button" id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">
+                <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <line x1="12" y1="2" x2="12" y2="4.5"></line>
+                    <line x1="12" y1="19.5" x2="12" y2="22"></line>
+                    <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+                    <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+                    <line x1="2" y1="12" x2="4.5" y2="12"></line>
+                    <line x1="19.5" y1="12" x2="22" y2="12"></line>
+                    <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+                    <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+                </svg>
+                <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </nav>
     </div>
+</header>
 
-    <header class="post-title">
-        <h1>ACTF2023-web题解</h1>
-        
-        <div class="post-meta">
-            <time datetime="2023-10-31T04:00:00.000Z">2023-10-31</time>
-            
-                <span class="meta-sep">·</span>
-                
-                    
-                    <a class="meta-link" href="/categories/CTF/">CTF</a>
-                
-            
-            
-                <span class="meta-sep">·</span>
-                
-                    
-                    <a class="meta-link" href="/tags/CTF/">#CTF</a>
-                
-                     
-                    <a class="meta-link" href="/tags/XSS/">#XSS</a>
-                
-                     
-                    <a class="meta-link" href="/tags/SSTI/">#SSTI</a>
-                
-                     
-                    <a class="meta-link" href="/tags/%E9%AA%8C%E8%AF%81%E7%A0%81%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E/">#验证码逻辑漏洞</a>
-                
-            
-        </div>
-        
-    </header>
 
-    <article class="post-content">
-        <p>这次比赛题非常有意思，甚至可以用猥琐两个字形容。</p>
+<div class="hd site-search-wrap" id="search-drawer" hidden>
+    <div class="search-drawer-box">
+        <form class="site-search-form" id="search-form" onsubmit="return false;">
+            <svg class="search-input-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+            </svg>
+            <input
+                type="text"
+                id="local-search-input"
+                class="st-search-input"
+                placeholder="检索标题或正文关键词…"
+                autocomplete="off"
+                aria-label="搜索文章"
+            />
+            <button type="button" id="local-search-clear" class="search-clear-btn" aria-label="清空" hidden>&times;</button>
+            <span class="search-esc-hint">ESC</span>
+        </form>
+        <div id="local-search-result" class="local-search-result-cls"></div>
+    </div>
+</div>
+
+
+
+
+
+<div class="hd posts-shell">
+    <div class="posts">
+        <header class="post-title">
+            
+                <div class="post-eyebrow">
+                    
+                        
+                        <a href="/categories/CTF/">CTF</a>
+                    
+                </div>
+            
+            <h1>ACTF2023-web题解</h1>
+            
+            <div class="post-meta">
+                <time datetime="2023-10-31T04:00:00.000Z">2023-10-31</time>
+                
+                    <span class="meta-sep">·</span>
+                    <span>约 13 分钟阅读</span>
+                
+                
+                    <span class="meta-sep">·</span>
+                    <span class="meta-tags">
+                        
+                            <a class="meta-link" href="/tags/CTF/">#CTF</a>
+                        
+                            <a class="meta-link" href="/tags/XSS/">#XSS</a>
+                        
+                            <a class="meta-link" href="/tags/SSTI/">#SSTI</a>
+                        
+                            <a class="meta-link" href="/tags/%E9%AA%8C%E8%AF%81%E7%A0%81%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E/">#验证码逻辑漏洞</a>
+                        
+                    </span>
+                
+            </div>
+            
+        </header>
+
+        <article class="post-content">
+            <p>这次比赛题非常有意思，甚至可以用猥琐两个字形容。</p>
 <p><code>web</code>题是和<code>kkkl@chamd5</code>师傅一起做的，很多思路都是他想出来的。</p>
 <h4 id="craftcms"><a href="#craftcms" class="headerlink" title="craftcms"></a>craftcms</h4><p>之前爆出过<code>cve</code>，参考这篇：</p>
 <p><a target="_blank" rel="noopener" href="http://www.bmth666.cn/2023/09/26/CVE-2023-41892-CraftCMS%E8%BF%9C%E7%A8%8B%E4%BB%A3%E7%A0%81%E6%89%A7%E8%A1%8C%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/">http://www.bmth666.cn/2023/09/26/CVE-2023-41892-CraftCMS%E8%BF%9C%E7%A8%8B%E4%BB%A3%E7%A0%81%E6%89%A7%E8%A1%8C%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/</a></p>
@@ -571,28 +633,31 @@ url<span class="token operator">=</span><span class="token string">"http://124.7
 <p><img src="https://squirt1e.oss-cn-beijing.aliyuncs.com/blog/1698682734088.jpg" alt="1698682734088"></p>
 <h4 id="MyGO’s-Live"><a href="#MyGO’s-Live" class="headerlink" title="MyGO’s Live!!!!!"></a>MyGO’s Live!!!!!</h4><p>第一道题直接上车了，就是<code>-iL</code> 读文件然后输出到主页上。参数注入的题我个人不是很喜欢，并且自己也不擅长就没看。</p>
 
-    </article>
+        </article>
 
-    
-    <nav class="post-nav" aria-label="文章导航">
-        <div class="post-nav-item post-nav-prev">
-            
-                <a href="/2023/10/31/hacklu-liang-dao-xss/">
-                    <span class="post-nav-label">上一篇</span>
-                    <span class="post-nav-title">记hack.lu两道XSS题</span>
-                </a>
-            
-        </div>
-        <div class="post-nav-item post-nav-next">
-            
-                <a href="/2023/09/20/wa-jue-mou-cms-qian-tai-rce-zong-jie/">
-                    <span class="post-nav-label">下一篇</span>
-                    <span class="post-nav-title">挖掘某cms漏洞总结</span>
-                </a>
-            
-        </div>
-    </nav>
-    
+        
+        <nav class="post-nav" aria-label="文章导航">
+            <div class="post-nav-item post-nav-prev">
+                
+                    <a href="/2023/10/31/hacklu-liang-dao-xss/">
+                        <span class="post-nav-label">← 上一篇</span>
+                        <span class="post-nav-title">记hack.lu两道XSS题</span>
+                    </a>
+                
+            </div>
+            <div class="post-nav-item post-nav-next">
+                
+                    <a href="/2023/09/20/wa-jue-mou-cms-qian-tai-rce-zong-jie/">
+                        <span class="post-nav-label">下一篇 →</span>
+                        <span class="post-nav-title">挖掘某cms漏洞总结</span>
+                    </a>
+                
+            </div>
+        </nav>
+        
+
+        
+    </div>
 
     
 </div>

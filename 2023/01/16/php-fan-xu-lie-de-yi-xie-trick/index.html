@@ -33,58 +33,121 @@
 
 <body id="bodyx">
     <main class="site-main">
-        <div class="hd posts">
-    <div class="post-topbar">
-        <a href="/" class="back-link">← 返回</a>
-        <button type="button" id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">
-            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"></circle>
-                <line x1="12" y1="2" x2="12" y2="4.5"></line>
-                <line x1="12" y1="19.5" x2="12" y2="22"></line>
-                <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
-                <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
-                <line x1="2" y1="12" x2="4.5" y2="12"></line>
-                <line x1="19.5" y1="12" x2="22" y2="12"></line>
-                <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
-                <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
-            </svg>
-            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-        </button>
+        <header class="site-topbar">
+    <div class="hd topbar-inner">
+        <a href="/" class="brand-wordmark">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>Squirt1e</span>
+        </a>
+
+        <nav class="header-nav" aria-label="主导航">
+            <a class="nav-link" href="/">文章</a>
+            
+                
+                
+                
+                <a class="nav-link" href="/about">关于</a>
+            
+                
+                
+                
+                <a class="nav-link" href="https://github.com/yuebusao" target="_blank" rel="noopener noreferrer">GitHub</a>
+            
+
+            
+            <button type="button" id="search-toggle" class="search-trigger" title="搜索文章 (/)" aria-label="搜索文章" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7.5"></circle>
+                    <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+                </svg>
+                <kbd>/</kbd>
+            </button>
+            
+
+            <button type="button" id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">
+                <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <line x1="12" y1="2" x2="12" y2="4.5"></line>
+                    <line x1="12" y1="19.5" x2="12" y2="22"></line>
+                    <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+                    <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+                    <line x1="2" y1="12" x2="4.5" y2="12"></line>
+                    <line x1="19.5" y1="12" x2="22" y2="12"></line>
+                    <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+                    <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+                </svg>
+                <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </nav>
     </div>
+</header>
 
-    <header class="post-title">
-        <h1>PHP的一些trick</h1>
-        
-        <div class="post-meta">
-            <time datetime="2023-01-16T04:00:00.000Z">2023-01-16</time>
-            
-                <span class="meta-sep">·</span>
-                
-                    
-                    <a class="meta-link" href="/categories/%E6%97%A5%E5%B8%B8%E5%AD%A6%E4%B9%A0/">日常学习</a>
-                
-            
-            
-                <span class="meta-sep">·</span>
-                
-                    
-                    <a class="meta-link" href="/tags/CTF/">#CTF</a>
-                
-                     
-                    <a class="meta-link" href="/tags/PHP%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/">#PHP反序列化</a>
-                
-                     
-                    <a class="meta-link" href="/tags/PHP%E5%AE%89%E5%85%A8/">#PHP安全</a>
-                
-            
-        </div>
-        
-    </header>
 
-    <article class="post-content">
-        <h1 id="PHP的一些trick"><a href="#PHP的一些trick" class="headerlink" title="PHP的一些trick"></a>PHP的一些trick</h1><blockquote>
+<div class="hd site-search-wrap" id="search-drawer" hidden>
+    <div class="search-drawer-box">
+        <form class="site-search-form" id="search-form" onsubmit="return false;">
+            <svg class="search-input-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+            </svg>
+            <input
+                type="text"
+                id="local-search-input"
+                class="st-search-input"
+                placeholder="检索标题或正文关键词…"
+                autocomplete="off"
+                aria-label="搜索文章"
+            />
+            <button type="button" id="local-search-clear" class="search-clear-btn" aria-label="清空" hidden>&times;</button>
+            <span class="search-esc-hint">ESC</span>
+        </form>
+        <div id="local-search-result" class="local-search-result-cls"></div>
+    </div>
+</div>
+
+
+
+
+
+<div class="hd posts-shell has-toc">
+    <div class="posts">
+        <header class="post-title">
+            
+                <div class="post-eyebrow">
+                    
+                        
+                        <a href="/categories/%E6%97%A5%E5%B8%B8%E5%AD%A6%E4%B9%A0/">日常学习</a>
+                    
+                </div>
+            
+            <h1>PHP的一些trick</h1>
+            
+            <div class="post-meta">
+                <time datetime="2023-01-16T04:00:00.000Z">2023-01-16</time>
+                
+                    <span class="meta-sep">·</span>
+                    <span>约 20 分钟阅读</span>
+                
+                
+                    <span class="meta-sep">·</span>
+                    <span class="meta-tags">
+                        
+                            <a class="meta-link" href="/tags/CTF/">#CTF</a>
+                        
+                            <a class="meta-link" href="/tags/PHP%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/">#PHP反序列化</a>
+                        
+                            <a class="meta-link" href="/tags/PHP%E5%AE%89%E5%85%A8/">#PHP安全</a>
+                        
+                    </span>
+                
+            </div>
+            
+        </header>
+
+        <article class="post-content">
+            <h1 id="PHP的一些trick"><a href="#PHP的一些trick" class="headerlink" title="PHP的一些trick"></a>PHP的一些trick</h1><blockquote>
 <p>会长期更新的系列，自用。</p>
 </blockquote>
 <h3 id="反序列化"><a href="#反序列化" class="headerlink" title="反序列化"></a>反序列化</h3><h4 id="Magic-method"><a href="#Magic-method" class="headerlink" title="Magic method"></a>Magic method</h4><ul>
@@ -1361,29 +1424,41 @@ __uid_t <span class="token function">geteuid</span><span class="token punctuatio
 <pre class="line-numbers language-none"><code class="language-none">env $&#39;BASH_FUNC_echo()&#x3D;() &#123; id; &#125;&#39; bash -c &quot;echo hello&quot;
 env $&#39;BASH_FUNC_echo%%&#x3D;() &#123; id; &#125;&#39; bash -c &#39;echo hello&#39;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
 
-    </article>
+        </article>
+
+        
+        <nav class="post-nav" aria-label="文章导航">
+            <div class="post-nav-item post-nav-prev">
+                
+                    <a href="/2023/03/27/nkctf2023-web/">
+                        <span class="post-nav-label">← 上一篇</span>
+                        <span class="post-nav-title">NKCTF2023 WEB</span>
+                    </a>
+                
+            </div>
+            <div class="post-nav-item post-nav-next">
+                
+                    <a href="/2022/11/14/huan-bo-ke-la/">
+                        <span class="post-nav-label">下一篇 →</span>
+                        <span class="post-nav-title">换博客啦</span>
+                    </a>
+                
+            </div>
+        </nav>
+        
+
+        
+    </div>
 
     
-    <nav class="post-nav" aria-label="文章导航">
-        <div class="post-nav-item post-nav-prev">
-            
-                <a href="/2023/03/27/nkctf2023-web/">
-                    <span class="post-nav-label">上一篇</span>
-                    <span class="post-nav-title">NKCTF2023 WEB</span>
-                </a>
-            
+    <aside class="post-toc-aside" aria-label="目录">
+        <div class="post-toc-sticky">
+            <div class="post-toc-title">目录</div>
+            <div class="post-toc-body">
+                <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#PHP%E7%9A%84%E4%B8%80%E4%BA%9Btrick"><span class="toc-text">PHP的一些trick</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96"><span class="toc-text">反序列化</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%AF%E5%AE%9E%E4%BE%8B%E5%8C%96%E7%B1%BBnew-class-argv"><span class="toc-text">可实例化类new $class($argv);</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%E4%BA%9B%E8%84%8Ftrick"><span class="toc-text">一些脏trick</span></a></li></ol></li></ol></li></ol>
+            </div>
         </div>
-        <div class="post-nav-item post-nav-next">
-            
-                <a href="/2022/11/14/huan-bo-ke-la/">
-                    <span class="post-nav-label">下一篇</span>
-                    <span class="post-nav-title">换博客啦</span>
-                </a>
-            
-        </div>
-    </nav>
-    
-
+    </aside>
     
 </div>
 

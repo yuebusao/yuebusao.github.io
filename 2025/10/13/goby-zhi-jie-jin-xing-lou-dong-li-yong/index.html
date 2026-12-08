@@ -33,52 +33,117 @@
 
 <body id="bodyx">
     <main class="site-main">
-        <div class="hd posts">
-    <div class="post-topbar">
-        <a href="/" class="back-link">← 返回</a>
-        <button type="button" id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">
-            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"></circle>
-                <line x1="12" y1="2" x2="12" y2="4.5"></line>
-                <line x1="12" y1="19.5" x2="12" y2="22"></line>
-                <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
-                <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
-                <line x1="2" y1="12" x2="4.5" y2="12"></line>
-                <line x1="19.5" y1="12" x2="22" y2="12"></line>
-                <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
-                <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
-            </svg>
-            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-        </button>
+        <header class="site-topbar">
+    <div class="hd topbar-inner">
+        <a href="/" class="brand-wordmark">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>Squirt1e</span>
+        </a>
+
+        <nav class="header-nav" aria-label="主导航">
+            <a class="nav-link" href="/">文章</a>
+            
+                
+                
+                
+                <a class="nav-link" href="/about">关于</a>
+            
+                
+                
+                
+                <a class="nav-link" href="https://github.com/yuebusao" target="_blank" rel="noopener noreferrer">GitHub</a>
+            
+
+            
+            <button type="button" id="search-toggle" class="search-trigger" title="搜索文章 (/)" aria-label="搜索文章" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7.5"></circle>
+                    <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+                </svg>
+                <kbd>/</kbd>
+            </button>
+            
+
+            <button type="button" id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">
+                <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <line x1="12" y1="2" x2="12" y2="4.5"></line>
+                    <line x1="12" y1="19.5" x2="12" y2="22"></line>
+                    <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+                    <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+                    <line x1="2" y1="12" x2="4.5" y2="12"></line>
+                    <line x1="19.5" y1="12" x2="22" y2="12"></line>
+                    <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+                    <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+                </svg>
+                <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </nav>
     </div>
+</header>
 
-    <header class="post-title">
-        <h1>调用Goby API直接进行漏洞检测</h1>
-        
-        <div class="post-meta">
-            <time datetime="2025-10-13T04:00:00.000Z">2025-10-13</time>
-            
-                <span class="meta-sep">·</span>
-                
-                    
-                    <a class="meta-link" href="/categories/MISC/">MISC</a>
-                
-            
-            
-                <span class="meta-sep">·</span>
-                
-                    
-                    <a class="meta-link" href="/tags/MISC/">#MISC</a>
-                
-            
-        </div>
-        
-    </header>
 
-    <article class="post-content">
-        <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>最近需要使用Goby对目标进行批量化漏洞插件检测，但是Goby的漏洞检测逻辑是先进行资产的指纹识别，资产匹配上才会打对应的POC进行漏洞扫描。</p>
+<div class="hd site-search-wrap" id="search-drawer" hidden>
+    <div class="search-drawer-box">
+        <form class="site-search-form" id="search-form" onsubmit="return false;">
+            <svg class="search-input-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+            </svg>
+            <input
+                type="text"
+                id="local-search-input"
+                class="st-search-input"
+                placeholder="检索标题或正文关键词…"
+                autocomplete="off"
+                aria-label="搜索文章"
+            />
+            <button type="button" id="local-search-clear" class="search-clear-btn" aria-label="清空" hidden>&times;</button>
+            <span class="search-esc-hint">ESC</span>
+        </form>
+        <div id="local-search-result" class="local-search-result-cls"></div>
+    </div>
+</div>
+
+
+
+
+
+<div class="hd posts-shell has-toc">
+    <div class="posts">
+        <header class="post-title">
+            
+                <div class="post-eyebrow">
+                    
+                        
+                        <a href="/categories/MISC/">MISC</a>
+                    
+                </div>
+            
+            <h1>调用Goby API直接进行漏洞检测</h1>
+            
+            <div class="post-meta">
+                <time datetime="2025-10-13T04:00:00.000Z">2025-10-13</time>
+                
+                    <span class="meta-sep">·</span>
+                    <span>约 1 分钟阅读</span>
+                
+                
+                    <span class="meta-sep">·</span>
+                    <span class="meta-tags">
+                        
+                            <a class="meta-link" href="/tags/MISC/">#MISC</a>
+                        
+                    </span>
+                
+            </div>
+            
+        </header>
+
+        <article class="post-content">
+            <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>最近需要使用Goby对目标进行批量化漏洞插件检测，但是Goby的漏洞检测逻辑是先进行资产的指纹识别，资产匹配上才会打对应的POC进行漏洞扫描。</p>
 <p>对于某些场景来说很不友好，扩展 <code>goby_exp</code>说是能直接进行漏洞扫描，但是这个实现逻辑更不能理解。。开启直接检测模式居然要有一个任务扫描出对应的资产指纹，然后才能调用。</p>
 <h2 id="解决"><a href="#解决" class="headerlink" title="解决"></a>解决</h2><p>可以观察到插件都有一个 <code>GobyQuery</code>字段，在我的插件库里则是有 <code>FofaQuery</code>和 <code>GobyQuery</code>。</p>
 <p><img src="https://squirt1e.oss-cn-beijing.aliyuncs.com/blog/cdab5b5e-7dc6-48c2-bab2-4ea6ad8dc251.png" alt="cdab5b5e-7dc6-48c2-bab2-4ea6ad8dc251"></p>
@@ -146,29 +211,41 @@
 
 <p>溜了</p>
 
-    </article>
+        </article>
+
+        
+        <nav class="post-nav" aria-label="文章导航">
+            <div class="post-nav-item post-nav-prev">
+                
+                    <a href="/2026/05/08/trick-zone/">
+                        <span class="post-nav-label">← 上一篇</span>
+                        <span class="post-nav-title">trick zone</span>
+                    </a>
+                
+            </div>
+            <div class="post-nav-item post-nav-next">
+                
+                    <a href="/2024/12/26/qiu-zhao-jie-shu/">
+                        <span class="post-nav-label">下一篇 →</span>
+                        <span class="post-nav-title">秋招结束</span>
+                    </a>
+                
+            </div>
+        </nav>
+        
+
+        
+    </div>
 
     
-    <nav class="post-nav" aria-label="文章导航">
-        <div class="post-nav-item post-nav-prev">
-            
-                <a href="/2026/05/08/trick-zone/">
-                    <span class="post-nav-label">上一篇</span>
-                    <span class="post-nav-title">trick zone</span>
-                </a>
-            
+    <aside class="post-toc-aside" aria-label="目录">
+        <div class="post-toc-sticky">
+            <div class="post-toc-title">目录</div>
+            <div class="post-toc-body">
+                <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A7%A3%E5%86%B3"><span class="toc-text">解决</span></a></li></ol>
+            </div>
         </div>
-        <div class="post-nav-item post-nav-next">
-            
-                <a href="/2024/12/26/qiu-zhao-jie-shu/">
-                    <span class="post-nav-label">下一篇</span>
-                    <span class="post-nav-title">秋招结束</span>
-                </a>
-            
-        </div>
-    </nav>
-    
-
+    </aside>
     
 </div>
 

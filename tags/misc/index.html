@@ -33,99 +33,119 @@
 
 <body id="bodyx">
     <main class="site-main">
-        <header class="hd site-header">
-    <div class="header-identity">
-        <a href="/" class="avatar-link" aria-label="返回首页">
-            <img src="/img/avatar.jpg" class="logopng" alt="Squirt1e">
+        <header class="site-topbar">
+    <div class="hd topbar-inner">
+        <a href="/" class="brand-wordmark">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>Squirt1e</span>
         </a>
-        <div class="identity-text">
-            <a href="/" class="logot">Squirt1e&#39;s Blog</a>
+
+        <nav class="header-nav" aria-label="主导航">
+            <a class="nav-link is-active" href="/">文章</a>
             
-                <p class="words">nobody</p>
+                
+                
+                
+                <a class="nav-link" href="/about">关于</a>
             
-        </div>
+                
+                
+                
+                <a class="nav-link" href="https://github.com/yuebusao" target="_blank" rel="noopener noreferrer">GitHub</a>
+            
+
+            
+            <button type="button" id="search-toggle" class="search-trigger" title="搜索文章 (/)" aria-label="搜索文章" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7.5"></circle>
+                    <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+                </svg>
+                <kbd>/</kbd>
+            </button>
+            
+
+            <button type="button" id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">
+                <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <line x1="12" y1="2" x2="12" y2="4.5"></line>
+                    <line x1="12" y1="19.5" x2="12" y2="22"></line>
+                    <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+                    <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+                    <line x1="2" y1="12" x2="4.5" y2="12"></line>
+                    <line x1="19.5" y1="12" x2="22" y2="12"></line>
+                    <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+                    <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+                </svg>
+                <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </nav>
     </div>
-
-    <nav class="header-nav" aria-label="主导航">
-        
-            
-            
-            <a class="nav-link" href="/about">关于</a>
-        
-            
-            
-            <a class="nav-link" href="https://github.com/yuebusao" target="_blank" rel="noopener noreferrer">GitHub</a>
-        
-
-        
-        <button type="button" id="search-toggle" class="icon-btn" title="搜索 (/)" aria-label="搜索文章" aria-expanded="false">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7.5"></circle>
-                <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
-            </svg>
-        </button>
-        
-
-        <button type="button" id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">
-            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"></circle>
-                <line x1="12" y1="2" x2="12" y2="4.5"></line>
-                <line x1="12" y1="19.5" x2="12" y2="22"></line>
-                <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
-                <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
-                <line x1="2" y1="12" x2="4.5" y2="12"></line>
-                <line x1="19.5" y1="12" x2="22" y2="12"></line>
-                <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
-                <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
-            </svg>
-            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-        </button>
-    </nav>
 </header>
 
 
 <div class="hd site-search-wrap" id="search-drawer" hidden>
-    <form class="site-search-form" id="search-form" onsubmit="return false;">
-        <input
-            type="text"
-            id="local-search-input"
-            class="st-search-input"
-            placeholder="输入关键词检索文章，按 Esc 关闭"
-            autocomplete="off"
-            aria-label="搜索文章"
-        />
-        <button type="button" id="local-search-clear" class="search-clear-btn" aria-label="清空" hidden>&times;</button>
-    </form>
-    <div id="local-search-result" class="local-search-result-cls"></div>
+    <div class="search-drawer-box">
+        <form class="site-search-form" id="search-form" onsubmit="return false;">
+            <svg class="search-input-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+            </svg>
+            <input
+                type="text"
+                id="local-search-input"
+                class="st-search-input"
+                placeholder="检索标题或正文关键词…"
+                autocomplete="off"
+                aria-label="搜索文章"
+            />
+            <button type="button" id="local-search-clear" class="search-clear-btn" aria-label="清空" hidden>&times;</button>
+            <span class="search-esc-hint">ESC</span>
+        </form>
+        <div id="local-search-result" class="local-search-result-cls"></div>
+    </div>
 </div>
+
+
+
+
 
 
 
 <section class="hd post-list-wrap">
     
         <div class="filter-banner">
-            <span class="filter-label">标签 · <strong>#misc</strong></span>
-            <a class="filter-back" href="/">全部文章</a>
+            <span class="filter-label">标签 <strong>#misc</strong><span class="filter-count">1 篇</span></span>
+            <a class="filter-back" href="/">← 全部文章</a>
         </div>
     
 
     
 
-    
-        <div class="year-section">
-            <h2 class="year-heading">2026</h2>
-            <div class="year-posts">
-                
-                    <a class="flink post-row" href="/2026/05/08/trick-zone/">
-                        <span class="post-title-text">trick zone</span>
-                        <span class="posttime">05-08</span>
-                    </a>
-                
+    <div class="timeline">
+        
+            <div class="year-section">
+                <div class="year-col">
+                    <h2 class="year-heading">2026</h2>
+                </div>
+                <div class="year-posts">
+                    
+                        
+                        <a class="flink post-row" href="/2026/05/08/trick-zone/">
+                            <span class="post-title-text">trick zone</span>
+                            <span class="post-row-right">
+                                
+                                    <span class="post-row-cat">misc</span>
+                                
+                                <span class="posttime">05-08</span>
+                            </span>
+                        </a>
+                    
+                </div>
             </div>
-        </div>
-    
+        
+    </div>
 </section>
 
     </main>

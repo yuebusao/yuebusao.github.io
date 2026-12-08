@@ -33,55 +33,119 @@
 
 <body id="bodyx">
     <main class="site-main">
-        <div class="hd posts">
-    <div class="post-topbar">
-        <a href="/" class="back-link">← 返回</a>
-        <button type="button" id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">
-            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"></circle>
-                <line x1="12" y1="2" x2="12" y2="4.5"></line>
-                <line x1="12" y1="19.5" x2="12" y2="22"></line>
-                <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
-                <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
-                <line x1="2" y1="12" x2="4.5" y2="12"></line>
-                <line x1="19.5" y1="12" x2="22" y2="12"></line>
-                <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
-                <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
-            </svg>
-            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-        </button>
+        <header class="site-topbar">
+    <div class="hd topbar-inner">
+        <a href="/" class="brand-wordmark">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>Squirt1e</span>
+        </a>
+
+        <nav class="header-nav" aria-label="主导航">
+            <a class="nav-link" href="/">文章</a>
+            
+                
+                
+                
+                <a class="nav-link" href="/about">关于</a>
+            
+                
+                
+                
+                <a class="nav-link" href="https://github.com/yuebusao" target="_blank" rel="noopener noreferrer">GitHub</a>
+            
+
+            
+            <button type="button" id="search-toggle" class="search-trigger" title="搜索文章 (/)" aria-label="搜索文章" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7.5"></circle>
+                    <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+                </svg>
+                <kbd>/</kbd>
+            </button>
+            
+
+            <button type="button" id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">
+                <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <line x1="12" y1="2" x2="12" y2="4.5"></line>
+                    <line x1="12" y1="19.5" x2="12" y2="22"></line>
+                    <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+                    <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+                    <line x1="2" y1="12" x2="4.5" y2="12"></line>
+                    <line x1="19.5" y1="12" x2="22" y2="12"></line>
+                    <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+                    <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+                </svg>
+                <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </nav>
     </div>
+</header>
 
-    <header class="post-title">
-        <h1>ctfshow新手杯 部分WP</h1>
-        
-        <div class="post-meta">
-            <time datetime="2022-10-05T04:00:00.000Z">2022-10-05</time>
-            
-                <span class="meta-sep">·</span>
-                
-                    
-                    <a class="meta-link" href="/categories/CTF/">CTF</a>
-                
-            
-            
-                <span class="meta-sep">·</span>
-                
-                    
-                    <a class="meta-link" href="/tags/WP/">#WP</a>
-                
-                     
-                    <a class="meta-link" href="/tags/ctfshow/">#ctfshow</a>
-                
-            
-        </div>
-        
-    </header>
 
-    <article class="post-content">
-        <blockquote>
+<div class="hd site-search-wrap" id="search-drawer" hidden>
+    <div class="search-drawer-box">
+        <form class="site-search-form" id="search-form" onsubmit="return false;">
+            <svg class="search-input-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+            </svg>
+            <input
+                type="text"
+                id="local-search-input"
+                class="st-search-input"
+                placeholder="检索标题或正文关键词…"
+                autocomplete="off"
+                aria-label="搜索文章"
+            />
+            <button type="button" id="local-search-clear" class="search-clear-btn" aria-label="清空" hidden>&times;</button>
+            <span class="search-esc-hint">ESC</span>
+        </form>
+        <div id="local-search-result" class="local-search-result-cls"></div>
+    </div>
+</div>
+
+
+
+
+
+<div class="hd posts-shell has-toc">
+    <div class="posts">
+        <header class="post-title">
+            
+                <div class="post-eyebrow">
+                    
+                        
+                        <a href="/categories/CTF/">CTF</a>
+                    
+                </div>
+            
+            <h1>ctfshow新手杯 部分WP</h1>
+            
+            <div class="post-meta">
+                <time datetime="2022-10-05T04:00:00.000Z">2022-10-05</time>
+                
+                    <span class="meta-sep">·</span>
+                    <span>约 6 分钟阅读</span>
+                
+                
+                    <span class="meta-sep">·</span>
+                    <span class="meta-tags">
+                        
+                            <a class="meta-link" href="/tags/WP/">#WP</a>
+                        
+                            <a class="meta-link" href="/tags/ctfshow/">#ctfshow</a>
+                        
+                    </span>
+                
+            </div>
+            
+        </header>
+
+        <article class="post-content">
+            <blockquote>
 <p>我确实是新手。</p>
 </blockquote>
 <h3 id="WEB"><a href="#WEB" class="headerlink" title="WEB"></a>WEB</h3><h4 id="easy-eval"><a href="#easy-eval" class="headerlink" title="easy_eval"></a>easy_eval</h4><pre class="line-numbers language-php" data-language="php"><code class="language-php"><span class="token php language-php"><span class="token delimiter important">&lt;?php</span>
@@ -346,29 +410,41 @@ decode<span class="token punctuation">(</span><span class="token punctuation">)<
 <p>ctfshow{th1s_is_d1ffrent_c4esar!!}</p>
 <h3 id="RE"><a href="#RE" class="headerlink" title="RE"></a>RE</h3><h4 id="你newbee吗"><a href="#你newbee吗" class="headerlink" title="你newbee吗"></a>你newbee吗</h4><p>拖到IDA。</p>
 
-    </article>
+        </article>
+
+        
+        <nav class="post-nav" aria-label="文章导航">
+            <div class="post-nav-item post-nav-prev">
+                
+                    <a href="/2022/11/01/ble-xue-xi-bi-ji/">
+                        <span class="post-nav-label">← 上一篇</span>
+                        <span class="post-nav-title">低功耗蓝牙BLE简述</span>
+                    </a>
+                
+            </div>
+            <div class="post-nav-item post-nav-next">
+                
+                    <a href="/2022/07/12/google-ctf-2022/">
+                        <span class="post-nav-label">下一篇 →</span>
+                        <span class="post-nav-title">GoogleCTF 2022</span>
+                    </a>
+                
+            </div>
+        </nav>
+        
+
+        
+    </div>
 
     
-    <nav class="post-nav" aria-label="文章导航">
-        <div class="post-nav-item post-nav-prev">
-            
-                <a href="/2022/11/01/ble-xue-xi-bi-ji/">
-                    <span class="post-nav-label">上一篇</span>
-                    <span class="post-nav-title">低功耗蓝牙BLE简述</span>
-                </a>
-            
+    <aside class="post-toc-aside" aria-label="目录">
+        <div class="post-toc-sticky">
+            <div class="post-toc-title">目录</div>
+            <div class="post-toc-body">
+                <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#WEB"><span class="toc-text">WEB</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#CRYPTO"><span class="toc-text">CRYPTO</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#RE"><span class="toc-text">RE</span></a></li></ol>
+            </div>
         </div>
-        <div class="post-nav-item post-nav-next">
-            
-                <a href="/2022/07/12/google-ctf-2022/">
-                    <span class="post-nav-label">下一篇</span>
-                    <span class="post-nav-title">GoogleCTF 2022</span>
-                </a>
-            
-        </div>
-    </nav>
-    
-
+    </aside>
     
 </div>
 

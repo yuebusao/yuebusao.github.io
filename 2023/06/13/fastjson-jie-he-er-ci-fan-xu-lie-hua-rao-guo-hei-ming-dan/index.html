@@ -33,55 +33,119 @@
 
 <body id="bodyx">
     <main class="site-main">
-        <div class="hd posts">
-    <div class="post-topbar">
-        <a href="/" class="back-link">← 返回</a>
-        <button type="button" id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">
-            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"></circle>
-                <line x1="12" y1="2" x2="12" y2="4.5"></line>
-                <line x1="12" y1="19.5" x2="12" y2="22"></line>
-                <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
-                <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
-                <line x1="2" y1="12" x2="4.5" y2="12"></line>
-                <line x1="19.5" y1="12" x2="22" y2="12"></line>
-                <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
-                <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
-            </svg>
-            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-        </button>
+        <header class="site-topbar">
+    <div class="hd topbar-inner">
+        <a href="/" class="brand-wordmark">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>Squirt1e</span>
+        </a>
+
+        <nav class="header-nav" aria-label="主导航">
+            <a class="nav-link" href="/">文章</a>
+            
+                
+                
+                
+                <a class="nav-link" href="/about">关于</a>
+            
+                
+                
+                
+                <a class="nav-link" href="https://github.com/yuebusao" target="_blank" rel="noopener noreferrer">GitHub</a>
+            
+
+            
+            <button type="button" id="search-toggle" class="search-trigger" title="搜索文章 (/)" aria-label="搜索文章" aria-expanded="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7.5"></circle>
+                    <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+                </svg>
+                <kbd>/</kbd>
+            </button>
+            
+
+            <button type="button" id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">
+                <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <line x1="12" y1="2" x2="12" y2="4.5"></line>
+                    <line x1="12" y1="19.5" x2="12" y2="22"></line>
+                    <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+                    <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+                    <line x1="2" y1="12" x2="4.5" y2="12"></line>
+                    <line x1="19.5" y1="12" x2="22" y2="12"></line>
+                    <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+                    <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+                </svg>
+                <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </nav>
     </div>
+</header>
 
-    <header class="post-title">
-        <h1>Fastjson结合二次反序列化绕过黑名单</h1>
-        
-        <div class="post-meta">
-            <time datetime="2023-06-13T04:00:00.000Z">2023-06-13</time>
-            
-                <span class="meta-sep">·</span>
-                
-                    
-                    <a class="meta-link" href="/categories/%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6/">安全研究</a>
-                
-            
-            
-                <span class="meta-sep">·</span>
-                
-                    
-                    <a class="meta-link" href="/tags/Java%E5%AE%89%E5%85%A8/">#Java安全</a>
-                
-                     
-                    <a class="meta-link" href="/tags/FastJson/">#FastJson</a>
-                
-            
-        </div>
-        
-    </header>
 
-    <article class="post-content">
-        <h2 id="FastJson结合二次反序列化绕过黑名单"><a href="#FastJson结合二次反序列化绕过黑名单" class="headerlink" title="FastJson结合二次反序列化绕过黑名单"></a>FastJson结合二次反序列化绕过黑名单</h2><blockquote>
+<div class="hd site-search-wrap" id="search-drawer" hidden>
+    <div class="search-drawer-box">
+        <form class="site-search-form" id="search-form" onsubmit="return false;">
+            <svg class="search-input-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+            </svg>
+            <input
+                type="text"
+                id="local-search-input"
+                class="st-search-input"
+                placeholder="检索标题或正文关键词…"
+                autocomplete="off"
+                aria-label="搜索文章"
+            />
+            <button type="button" id="local-search-clear" class="search-clear-btn" aria-label="清空" hidden>&times;</button>
+            <span class="search-esc-hint">ESC</span>
+        </form>
+        <div id="local-search-result" class="local-search-result-cls"></div>
+    </div>
+</div>
+
+
+
+
+
+<div class="hd posts-shell">
+    <div class="posts">
+        <header class="post-title">
+            
+                <div class="post-eyebrow">
+                    
+                        
+                        <a href="/categories/%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6/">安全研究</a>
+                    
+                </div>
+            
+            <h1>Fastjson结合二次反序列化绕过黑名单</h1>
+            
+            <div class="post-meta">
+                <time datetime="2023-06-13T04:00:00.000Z">2023-06-13</time>
+                
+                    <span class="meta-sep">·</span>
+                    <span>约 6 分钟阅读</span>
+                
+                
+                    <span class="meta-sep">·</span>
+                    <span class="meta-tags">
+                        
+                            <a class="meta-link" href="/tags/Java%E5%AE%89%E5%85%A8/">#Java安全</a>
+                        
+                            <a class="meta-link" href="/tags/FastJson/">#FastJson</a>
+                        
+                    </span>
+                
+            </div>
+            
+        </header>
+
+        <article class="post-content">
+            <h2 id="FastJson结合二次反序列化绕过黑名单"><a href="#FastJson结合二次反序列化绕过黑名单" class="headerlink" title="FastJson结合二次反序列化绕过黑名单"></a>FastJson结合二次反序列化绕过黑名单</h2><blockquote>
 <p>本文首发于先知社区。</p>
 </blockquote>
 <h4 id="省流"><a href="#省流" class="headerlink" title="省流"></a>省流</h4><p>该利用链可以在<code>fastjson</code>任意版本实现<code>RCE</code>，并且借助<code>SignedObject</code>绕过第一层安全的<code>resolveClass</code>对于<code>TemplatesImpl</code>类的检查。</p>
@@ -254,28 +318,31 @@ ois<span class="token punctuation">.</span><span class="token function">readObje
 <li><a target="_blank" rel="noopener" href="https://xz.aliyun.com/t/12485">AliyunCTF官方writeup-f1yyy</a></li>
 </ol>
 
-    </article>
+        </article>
 
-    
-    <nav class="post-nav" aria-label="文章导航">
-        <div class="post-nav-item post-nav-prev">
-            
-                <a href="/2023/09/20/wa-jue-mou-cms-qian-tai-rce-zong-jie/">
-                    <span class="post-nav-label">上一篇</span>
-                    <span class="post-nav-title">挖掘某cms漏洞总结</span>
-                </a>
-            
-        </div>
-        <div class="post-nav-item post-nav-next">
-            
-                <a href="/2023/05/15/sql-zhu-ru-zong-jie-mei-xie-wan/">
-                    <span class="post-nav-label">下一篇</span>
-                    <span class="post-nav-title">SQL注入究极之总结</span>
-                </a>
-            
-        </div>
-    </nav>
-    
+        
+        <nav class="post-nav" aria-label="文章导航">
+            <div class="post-nav-item post-nav-prev">
+                
+                    <a href="/2023/09/20/wa-jue-mou-cms-qian-tai-rce-zong-jie/">
+                        <span class="post-nav-label">← 上一篇</span>
+                        <span class="post-nav-title">挖掘某cms漏洞总结</span>
+                    </a>
+                
+            </div>
+            <div class="post-nav-item post-nav-next">
+                
+                    <a href="/2023/05/15/sql-zhu-ru-zong-jie-mei-xie-wan/">
+                        <span class="post-nav-label">下一篇 →</span>
+                        <span class="post-nav-title">SQL注入究极之总结</span>
+                    </a>
+                
+            </div>
+        </nav>
+        
+
+        
+    </div>
 
     
 </div>

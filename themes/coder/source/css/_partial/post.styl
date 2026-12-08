@@ -1,42 +1,55 @@
-.post-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 44px;
+.posts-shell {
+    position: relative;
+    padding-top: 46px;
 }
 
-.back-link {
-    font-size: 13.5px;
-    color: var(--text-muted);
-}
-
-.back-link:hover {
-    color: var(--text-strong);
+.posts {
+    width: 100%;
 }
 
 .posts .post-title {
-    margin-bottom: 34px;
+    margin-bottom: 36px;
     padding-bottom: 24px;
     border-bottom: 1px solid var(--border);
 }
 
+.post-eyebrow {
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.post-eyebrow a {
+    color: var(--accent);
+}
+
+.post-eyebrow a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .posts .post-title h1 {
     margin: 0;
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 600;
     line-height: 1.35;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     color: var(--text-strong);
 }
 
 .post-meta {
-    margin-top: 12px;
+    margin-top: 13px;
     font-size: 13px;
     color: var(--text-muted);
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
 }
 
 .post-meta time {
@@ -48,28 +61,117 @@
     color: var(--text-faint);
 }
 
+.meta-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
 .meta-link {
     color: var(--text-muted);
 }
 
 .meta-link:hover {
-    color: var(--text-strong);
+    color: var(--accent);
 }
 
-/* Prev / Next Editorial Text Navigation */
+/* Whisper-quiet Floating TOC on Wide Desktop Screens */
+.post-toc-aside {
+    display: none;
+}
+
+@media screen and (min-width: 1220px) {
+    .posts-shell.has-toc .post-toc-aside {
+        display: block;
+        position: absolute;
+        top: 46px;
+        left: calc(100% + 44px);
+        width: 210px;
+        bottom: 0;
+    }
+
+    .post-toc-sticky {
+        position: sticky;
+        top: 86px;
+        max-height: calc(100vh - 120px);
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+
+    .post-toc-sticky::-webkit-scrollbar {
+        display: none;
+    }
+
+    .post-toc-title {
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--text-faint);
+        margin-bottom: 10px;
+        padding-left: 12px;
+    }
+
+    .post-toc-body ol,
+    .post-toc-body ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .post-toc-body .toc {
+        border-left: 1px solid var(--border);
+    }
+
+    .post-toc-body .toc-child {
+        padding-left: 12px;
+    }
+
+    .post-toc-body .toc-link {
+        display: block;
+        padding: 4px 0 4px 12px;
+        margin-left: -1px;
+        border-left: 1.5px solid transparent;
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: var(--text-faint);
+        transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .post-toc-body .toc-link:hover {
+        color: var(--text);
+    }
+
+    .post-toc-body .toc-link.is-active {
+        color: var(--text-strong);
+        border-left-color: var(--accent);
+    }
+}
+
+/* Prev / Next Subtle Surface Navigation */
 .post-nav {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 24px;
+    gap: 14px;
     margin-top: 56px;
-    padding-top: 24px;
+    padding-top: 28px;
     border-top: 1px solid var(--border);
 }
 
 .post-nav-item a {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
+    height: 100%;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.post-nav-item a:hover {
+    border-color: var(--border-strong);
+    background-color: var(--surface-hover);
 }
 
 .post-nav-next a {
@@ -77,19 +179,16 @@
 }
 
 .post-nav-label {
-    font-size: 12px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
     color: var(--text-faint);
 }
 
 .post-nav-title {
     font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.45;
-    transition: color 0.16s ease;
-}
-
-.post-nav-item a:hover .post-nav-title {
+    font-weight: 500;
     color: var(--text-strong);
+    line-height: 1.45;
 }
 
 #vcomments {

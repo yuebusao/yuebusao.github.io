@@ -1,16 +1,48 @@
 <%- partial('_partial/nav') %>
 
+<%
+    var totalPosts = site.posts.length;
+    var allYears = [];
+    site.posts.each(function (p) {
+        allYears.push(p.date.year());
+    });
+    var minYear = allYears.length ? Math.min.apply(null, allYears) : new Date().getFullYear();
+    var maxYear = allYears.length ? Math.max.apply(null, allYears) : new Date().getFullYear();
+%>
+
+<% if (is_home()) { %>
+<section class="hd hero-block">
+    <div class="hero-avatar-ring">
+        <%- image_tag(theme.gender, {class: 'logopng', alt: theme.author || 'avatar'}) %>
+    </div>
+    <div class="hero-copy">
+        <h1 class="hero-title"><%= theme.logo_title %></h1>
+        <p class="hero-subtitle"><%= theme.words %></p>
+        <p class="hero-stats">
+            <span><%= totalPosts %> 篇记录</span>
+            <span class="stats-sep">·</span>
+            <span><%= minYear %> – <%= maxYear %></span>
+        </p>
+    </div>
+</section>
+<% } %>
+
 <section class="hd post-list-wrap">
-    <% if (is_category()) { %>
+    <% if (is_tag()) { %>
         <div class="filter-banner">
-            <span class="filter-label">分类 · <strong><%= page.category %></strong></span>
-            <a class="filter-back" href="<%- url_for('/') %>">全部文章</a>
+            <span class="filter-label">标签 <strong>#<%= page.tag %></strong><span class="filter-count"><%= page.posts.length %> 篇</span></span>
+            <a class="filter-back" href="<%- url_for('/') %>">← 全部文章</a>
         </div>
-    <% } else if (is_tag()) { %>
-        <div class="filter-banner">
-            <span class="filter-label">标签 · <strong>#<%= page.tag %></strong></span>
-            <a class="filter-back" href="<%- url_for('/') %>">全部文章</a>
-        </div>
+    <% } else if (site.categories && site.categories.length) { %>
+        <nav class="category-bar" aria-label="文章分类">
+            <a class="cat-tab<% if (is_home()) { %> is-active<% } %>" href="<%- url_for('/') %>">全部</a>
+            <% site.categories.sort('length', -1).each(function (cat) { %>
+                <a class="cat-tab<% if (is_category(cat.name)) { %> is-active<% } %>" href="<%- url_for(cat.path) %>">
+                    <span><%= cat.name %></span>
+                    <span class="cat-count"><%= cat.length %></span>
+                </a>
+            <% }) %>
+        </nav>
     <% } %>
 
     <%
@@ -26,17 +58,32 @@
         });
     %>
 
-    <% groups.forEach(function (group) { %>
-        <div class="year-section">
-            <h2 class="year-heading"><%= group.year %></h2>
-            <div class="year-posts">
-                <% group.posts.forEach(function (post) { %>
-                    <a class="flink post-row" href="<%- url_for(post.path) %>">
-                        <span class="post-title-text"><%= post.title %></span>
-                        <span class="posttime"><%- full_date(post.date, 'MM-DD') %></span>
-                    </a>
-                <% }) %>
+    <div class="timeline">
+        <% groups.forEach(function (group) { %>
+            <div class="year-section">
+                <div class="year-col">
+                    <h2 class="year-heading"><%= group.year %></h2>
+                </div>
+                <div class="year-posts">
+                    <% group.posts.forEach(function (post) { %>
+                        <%
+                            var firstCat = null;
+                            if (post.categories && post.categories.length) {
+                                post.categories.each(function (c, i) { if (i === 0) firstCat = c.name; });
+                            }
+                        %>
+                        <a class="flink post-row" href="<%- url_for(post.path) %>">
+                            <span class="post-title-text"><%= post.title %></span>
+                            <span class="post-row-right">
+                                <% if (firstCat && !is_category()) { %>
+                                    <span class="post-row-cat"><%= firstCat %></span>
+                                <% } %>
+                                <span class="posttime"><%- full_date(post.date, 'MM-DD') %></span>
+                            </span>
+                        </a>
+                    <% }) %>
+                </div>
             </div>
-        </div>
-    <% }) %>
+        <% }) %>
+    </div>
 </section>

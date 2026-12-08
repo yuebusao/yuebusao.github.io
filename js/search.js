@@ -1,108 +1,168 @@
-// A local search script with the help of [hexo-generator-search](https://github.com/PaicHyperionDev/hexo-generator-search)
-// Copyright (C) 2020
-// Liam Huang <http://github.com/Liam0205>
-// Zona Hu <http://github.com/Zonahu>
-// This library is free software; you can redistribute it and/or modify
-// it under the terms of the GNU Lesser General Public License as
-// published by the Free Software Foundation; either version 2.1 of the
-// License, or (at your option) any later version.
-//
-// This library is distributed in the hope that it will be useful, but
-// WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-// Lesser General Public License for more details.
-//
-// You should have received a copy of the GNU Lesser General Public
-// License along with this library; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
-// 02110-1301 USA
-//
-
-var searchFunc = function (path, search_id, content_id) {
-    // 0x00. environment initialization
+(function () {
     'use strict';
-    var BTN = "<i id='local-search-close'>×</i>";
-    var $input = document.getElementById(search_id);
-    var $resultContent = document.getElementById(content_id);
-    $.ajax({
-        // 0x01. load xml file
-        url: path,
-        dataType: "xml",
-        success: function (xmlResponse) {
-            // 0x02. parse xml file
-            var datas = $("entry", xmlResponse).map(function () {
-                return {
-                    title: $("title", this).text(),
-                    content: $("content", this).text(),
-                    url: $("url", this).text()
-                };
-            }).get();
-            $resultContent.innerHTML = "";
 
-            $input.addEventListener('input', function () {
-                // 0x03. parse query to keywords list
-                var str = '<ul class=\"search-result-list\">';
-                var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
-                $resultContent.innerHTML = "";
-                if (this.value.trim().length <= 0) {
-                    return;
+    var cachedDatas = null;
+    var isFetching = false;
+
+    function escapeHtml(str) {
+        return str
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function loadSearchIndex(path, cb) {
+        if (cachedDatas) {
+            cb(cachedDatas);
+            return;
+        }
+        if (isFetching) return;
+        isFetching = true;
+
+        $.ajax({
+            url: path,
+            dataType: 'xml',
+            success: function (xmlResponse) {
+                cachedDatas = $('entry', xmlResponse).map(function () {
+                    return {
+                        title: $('title', this).text().trim() || 'Untitled',
+                        content: $('content', this).text().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+                        url: $('url', this).text().trim()
+                    };
+                }).get();
+                isFetching = false;
+                cb(cachedDatas);
+            },
+            error: function () {
+                isFetching = false;
+            }
+        });
+    }
+
+    function renderResults(query, datas, resultEl) {
+        var trimmed = query.trim();
+        if (!trimmed) {
+            resultEl.innerHTML = '';
+            return;
+        }
+        var keywords = trimmed.toLowerCase().split(/[\s\-]+/).filter(Boolean);
+        var items = [];
+
+        datas.forEach(function (data) {
+            var titleLower = data.title.toLowerCase();
+            var contentLower = data.content.toLowerCase();
+            var firstPos = -1;
+
+            var matched = keywords.every(function (kw) {
+                var ti = titleLower.indexOf(kw);
+                var ci = contentLower.indexOf(kw);
+                if (ti < 0 && ci < 0) return false;
+                if (firstPos < 0 && ci >= 0) firstPos = ci;
+                return true;
+            });
+
+            if (matched) {
+                var snippet = '';
+                if (firstPos >= 0) {
+                    var start = Math.max(0, firstPos - 28);
+                    var end = Math.min(data.content.length, start + 110);
+                    snippet = (start > 0 ? '...' : '') + data.content.slice(start, end) + (end < data.content.length ? '...' : '');
+                } else {
+                    snippet = data.content.slice(0, 100) + (data.content.length > 100 ? '...' : '');
                 }
-                // 0x04. perform local searching
-                datas.forEach(function (data) {
-                    var isMatch = true;
-                    var content_index = [];
-                    if (!data.title || data.title.trim() === '') {
-                        data.title = "Untitled";
-                    }
-                    var orig_data_title = data.title.trim();
-                    var data_title = orig_data_title.toLowerCase();
-                    var orig_data_content = data.content.trim().replace(/<[^>]+>/g, "");
-                    var data_content = orig_data_content.toLowerCase();
-                    var data_url = data.url;
-                    var index_title = -1;
-                    var index_content = -1;
-                    var first_occur = -1;
-                    // only match artiles with not empty contents
-                    if (data_content !== '') {
-                        keywords.forEach(function (keyword, i) {
-                            index_title = data_title.indexOf(keyword);
-                            index_content = data_content.indexOf(keyword);
-
-                            if (index_title < 0 && index_content < 0) {
-                                isMatch = false;
-                            } else {
-                                if (index_content < 0) {
-                                    index_content = 0;
-                                }
-                                if (i == 0) {
-                                    first_occur = index_content;
-                                }
-                                // content_index.push({index_content:index_content, keyword_len:keyword_len});
-                            }
-                        });
-                    } else {
-                        isMatch = false;
-                    }
-                    // 0x05. show search results
-                    if (isMatch) {
-                        str += "<li><a href='" + data_url + "' class='search-result-title' target='_blank'>" + orig_data_title + "</a>";
-                        str += "</li>";
-                    }
+                var safeTitle = escapeHtml(data.title);
+                var safeSnippet = escapeHtml(snippet);
+                keywords.forEach(function (kw) {
+                    var re = new RegExp('(' + escapeRegex(escapeHtml(kw)) + ')', 'gi');
+                    safeTitle = safeTitle.replace(re, '<mark>$1</mark>');
+                    safeSnippet = safeSnippet.replace(re, '<mark>$1</mark>');
                 });
-                if (str.indexOf('<li>') === -1) {
-                    return $resultContent.innerHTML = BTN + "<ul><span class='local-search-empty'>We didn't find any results for the search, please try other keywords.<span></ul>";
+
+                items.push(
+                    '<li>' +
+                        '<a href="' + escapeHtml(data.url) + '" class="search-result-title">' + safeTitle + '</a>' +
+                        (safeSnippet ? '<p class="search-result-snippet">' + safeSnippet + '</p>' : '') +
+                    '</li>'
+                );
+            }
+        });
+
+        if (items.length === 0) {
+            resultEl.innerHTML = '<div class="search-result-panel"><p class="local-search-empty">没有找到匹配的文章，换个关键词试试吧。</p></div>';
+            return;
+        }
+
+        resultEl.innerHTML =
+            '<div class="search-result-panel">' +
+                '<div class="search-result-header">找到 ' + items.length + ' 篇相关文章</div>' +
+                '<ul class="search-result-list">' + items.join('') + '</ul>' +
+            '</div>';
+    }
+
+    function initSearch() {
+        var input = document.getElementById('local-search-input');
+        var resultEl = document.getElementById('local-search-result');
+        var clearBtn = document.getElementById('local-search-clear');
+        if (!input || !resultEl) return;
+
+        function clearSearch() {
+            input.value = '';
+            resultEl.innerHTML = '';
+            if (clearBtn) clearBtn.hidden = true;
+        }
+
+        input.addEventListener('focus', function () {
+            loadSearchIndex('/search.xml', function (datas) {
+                if (input.value.trim()) {
+                    renderResults(input.value, datas, resultEl);
                 }
-                $resultContent.innerHTML = BTN + str;
+            });
+        });
+
+        input.addEventListener('input', function () {
+            var val = input.value;
+            if (clearBtn) clearBtn.hidden = !val.length;
+            if (!val.trim()) {
+                resultEl.innerHTML = '';
+                return;
+            }
+            loadSearchIndex('/search.xml', function (datas) {
+                renderResults(val, datas, resultEl);
+            });
+        });
+
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                clearSearch();
+                input.blur();
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+            }
+        });
+
+        if (clearBtn) {
+            clearBtn.addEventListener('click', function () {
+                clearSearch();
+                input.focus();
             });
         }
-    });
-    $(document).on('click', '#local-search-close', function() {
-        $('#local-search-input').val('');
-        $('#local-search-result').html('');
-    });
-};
 
-var getSearchFile = function(){
-    var path = "/search.xml";
-    searchFunc(path, 'local-search-input', 'local-search-result');
-};
+        document.addEventListener('click', function (e) {
+            var wrap = document.querySelector('.site-search-wrap');
+            if (wrap && !wrap.contains(e.target)) {
+                resultEl.innerHTML = '';
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSearch);
+    } else {
+        initSearch();
+    }
+})();

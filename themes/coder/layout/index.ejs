@@ -1,0 +1,58 @@
+<div class="hd logodiv">
+    <a href="<%- url_for('/') %>" class="avatar-link" aria-label="返回首页">
+        <%- image_tag(theme.gender, {class: 'logopng', alt: theme.author || 'avatar'}) %>
+    </a>
+    <h1 class="logot">
+        <%= theme.logo_title %><span class="logo_2" aria-hidden="true">_</span>
+    </h1>
+    <p class="words"><%= theme.words %></p>
+</div>
+
+<%- partial('_partial/nav') %>
+
+<div class="hd post-list-wrap">
+    <% if (is_category()) { %>
+        <div class="filter-banner">
+            <span class="filter-label"><i class="fa fa-folder-open-o" aria-hidden="true"></i> 分类：<strong><%= page.category %></strong></span>
+            <a class="filter-back" href="<%- url_for('/') %>">← 全部文章</a>
+        </div>
+    <% } else if (is_tag()) { %>
+        <div class="filter-banner">
+            <span class="filter-label"><i class="fa fa-tag" aria-hidden="true"></i> 标签：<strong>#<%= page.tag %></strong></span>
+            <a class="filter-back" href="<%- url_for('/') %>">← 全部文章</a>
+        </div>
+    <% } %>
+
+    <%
+        var yearCounts = {};
+        page.posts.each(function (p) {
+            var y = p.date.year();
+            yearCounts[y] = (yearCounts[y] || 0) + 1;
+        });
+        var last;
+    %>
+    <% page.posts.each(function (post) { %>
+        <% var year = post.date.year(); %>
+        <% if (last != year) { %>
+            <div class="titlex">
+                <p>
+                    <span class="year-accent">公元</span>
+                    <span class="year-num"><%= year %>年</span>
+                    <span class="year-count"><%= yearCounts[year] %> 篇</span>
+                </p>
+            </div>
+            <% last = year; %>
+        <% } %>
+        <a class="flink" href="<%- url_for(post.path) %>">
+            <div class="list">
+                <div class="postname">
+                    <span class="post-dot" aria-hidden="true"></span>
+                    <span class="post-title-text"><%= post.title %></span>
+                </div>
+                <div class="posttime">
+                    <%- full_date(post.date, 'MM-DD') %>
+                </div>
+            </div>
+        </a>
+    <% }) %>
+</div>

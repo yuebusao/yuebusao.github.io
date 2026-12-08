@@ -1,0 +1,16 @@
+<% if (page.layout === '404') { %><%- body %><% } else { %><!DOCTYPE html>
+<html lang="zh-CN">
+<%- partial('_partial/head') %>
+<body id="bodyx">
+    <% if (is_post()) { %>
+    <div id="reading-progress" aria-hidden="true"></div>
+    <% } %>
+    <main class="site-main">
+        <%- body %>
+    </main>
+    <%- partial('_partial/footer') %>
+    <button id="back-to-top" type="button" title="回到顶部" aria-label="回到顶部">
+        <i class="fa fa-angle-up" aria-hidden="true"></i>
+    </button>
+</body>
+</html><% } %>

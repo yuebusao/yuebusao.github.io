@@ -1,0 +1,36 @@
+<footer class="footer" id="footer">
+    <p class="footer-copy">
+        <%= __('footer.copyright') %> © 2020 - <%= new Date().getFullYear() %>
+        <span class="footer-sep">|</span>
+        <%= __('footer.author') %>: <%= theme.author %>
+        <span class="footer-sep">|</span>
+        <%= __('footer.theme') %> By <a class="theme-author" target="_blank" rel="noopener noreferrer" href="https://github.com/Xunzhuo/hexo-theme-coder">Coder</a>
+    </p>
+    <div class="footer-meta">
+        <% if (theme.counter && theme.counter.enable) { %>
+            <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+            <span id="busuanzi_container_site_pv"><%= __('footer.site_pv') %>: <span id="busuanzi_value_site_pv">-</span></span>
+            <span class="post-meta-divider">|</span>
+            <span id="busuanzi_container_site_uv"><%= __('footer.site_uv') %>: <span id="busuanzi_value_site_uv">-</span></span>
+        <% } %>
+        <label class="el-switch el-switch-blue el-switch-sm theme-toggle" title="切换深色 / 浅色模式">
+            <input type="checkbox" name="switch" id="update_style" aria-label="切换深色模式">
+            <span class="el-switch-style"></span>
+        </label>
+    </div>
+</footer>
+
+<input type="hidden" id="web_style" value="<%= theme.style || 'black' %>">
+<% if (theme.valine && theme.valine.enable) { %>
+<input type="hidden" id="valine_appid" value="<%= theme.valine.appId || '' %>">
+<input type="hidden" id="valine_appKey" value="<%= theme.valine.appKey || '' %>">
+<% } %>
+
+<%- js('libs/jquery.min.js') %>
+<% if (theme.search && theme.search.enable) { %>
+<%- js('js/search.js') %>
+<% } %>
+<% if (theme.valine && theme.valine.enable) { %>
+<script src="//cdn.jsdelivr.net/npm/valine@1.3.10/dist/Valine.min.js"></script>
+<% } %>
+<%- js('js/js.js') %>

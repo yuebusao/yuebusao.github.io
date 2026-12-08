@@ -1,0 +1,107 @@
+# Hexo Configuration
+## Docs: https://hexo.io/docs/configuration.html
+
+# Site
+title: "Squirt1e's blog"
+subtitle: 'nobody'
+description: '欢迎访问！'
+keywords: 'Blog,Squirt1e'
+author: Squirt1e
+language: zh-Hans
+timezone: 'Asia/Shanghai'
+
+# URL
+url: https://squirt1e.top
+permalink: :year/:month/:day/:title/
+permalink_defaults:
+pretty_urls:
+  trailing_index: true
+  trailing_html: true
+
+# Directory
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+  - CNAME
+  - lib/hbe.js
+  - css/hbe.style.css
+
+# Writing
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+
+# Syntax Highlighting (PrismJS built-in)
+syntax_highlighter: prismjs
+highlight:
+  enable: false
+prismjs:
+  enable: true
+  preprocess: true
+  line_number: true
+  tab_replace: ''
+
+# Home page setting (display all posts grouped by year on homepage)
+index_generator:
+  path: ''
+  per_page: 0
+  order_by: -date
+
+# Category & Tag
+default_category: uncategorized
+category_map:
+tag_map:
+
+# Metadata elements
+meta_generator: true
+
+# Date / Time format
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+updated_option: 'mtime'
+
+# Pagination
+per_page: 0
+pagination_dir: page
+
+# Extensions
+theme: coder
+
+# Local Search (hexo-generator-search)
+search:
+  path: search.xml
+  field: post
+  content: true
+
+# Pinyin Permalink for Chinese titles
+permalink_pinyin:
+  enable: true
+  separator: '-'
+
+# Post Encryption (hexo-blog-encrypt)
+encrypt:
+  abstract: '有东西被加密了, 请输入密码查看.'
+  message: '您好, 这里需要密码.'
+  theme: default
+  wrong_pass_message: 'Oh, this is an invalid password. Check and try again, please.'
+  wrong_hash_message: 'OOPS, these decrypted content may changed, but you can still have a look.'
+
+# Deployment
+deploy:
+  type: git
+  repo: git@github.com:yuebusao/yuebusao.github.io.git
+  branch: master

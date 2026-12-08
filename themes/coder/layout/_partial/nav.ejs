@@ -1,0 +1,31 @@
+<div class="hd nav-wrap">
+    <ol class="breadcrumb">
+        <% for (var name in theme.menu) { %>
+            <% var menuUrl = theme.menu[name]; %>
+            <% var isExternal = /^https?:\/\//i.test(menuUrl); %>
+            <li>
+                <a class="ba" href="<%- url_for(menuUrl) %>"<% if (isExternal) { %> target="_blank" rel="noopener noreferrer"<% } %>><%= name %></a>
+            </li>
+        <% } %>
+    </ol>
+
+    <% if (theme.search && theme.search.enable) { %>
+    <div class="site-search-wrap">
+        <form class="site-search-form" id="search-form" onsubmit="return false;">
+            <i class="fa fa-search" id="search-logo" aria-hidden="true"></i>
+            <input
+                type="text"
+                id="local-search-input"
+                class="st-search-input"
+                placeholder="<%= __('local_search.input_placeholder') || '搜索文章...' %>"
+                autocomplete="off"
+                aria-label="搜索文章"
+            />
+            <button type="button" id="local-search-clear" class="search-clear-btn" aria-label="清空搜索" hidden>&times;</button>
+        </form>
+        <div id="local-search-result" class="local-search-result-cls"></div>
+    </div>
+    <% } %>
+
+    <hr class="nav-divider">
+</div>

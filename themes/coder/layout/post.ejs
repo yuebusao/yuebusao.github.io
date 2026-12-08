@@ -1,0 +1,67 @@
+<div class="hd posts">
+    <div class="post-topbar">
+        <a href="<%- url_for('/') %>" class="replay-btn" title="返回首页" aria-label="返回首页">
+            <i class="fa fa-home" aria-hidden="true"></i>
+        </a>
+    </div>
+
+    <header class="post-title">
+        <h1><%= page.title %></h1>
+        <% if (is_post()) { %>
+        <div class="post-meta">
+            <span class="meta-item">
+                <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                <time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY-MM-DD') %></time>
+            </span>
+            <% if (page.categories && page.categories.length) { %>
+                <span class="meta-sep">·</span>
+                <span class="meta-item meta-cats">
+                    <i class="fa fa-folder-o" aria-hidden="true"></i>
+                    <% page.categories.each(function (cat, i) { %>
+                        <a class="meta-pill" href="<%- url_for(cat.path) %>"><%= cat.name %></a>
+                    <% }) %>
+                </span>
+            <% } %>
+            <% if (page.tags && page.tags.length) { %>
+                <span class="meta-sep">·</span>
+                <span class="meta-item meta-tags">
+                    <% page.tags.each(function (tag) { %>
+                        <a class="meta-tag" href="<%- url_for(tag.path) %>">#<%= tag.name %></a>
+                    <% }) %>
+                </span>
+            <% } %>
+        </div>
+        <% } %>
+        <hr>
+    </header>
+
+    <article class="post-content">
+        <%- page.content %>
+    </article>
+
+    <% if (is_post() && (page.prev || page.next)) { %>
+    <nav class="post-nav" aria-label="文章导航">
+        <div class="post-nav-item post-nav-prev">
+            <% if (page.prev) { %>
+                <a href="<%- url_for(page.prev.path) %>">
+                    <span class="post-nav-label">← 上一篇</span>
+                    <span class="post-nav-title"><%= page.prev.title %></span>
+                </a>
+            <% } %>
+        </div>
+        <div class="post-nav-item post-nav-next">
+            <% if (page.next) { %>
+                <a href="<%- url_for(page.next.path) %>">
+                    <span class="post-nav-label">下一篇 →</span>
+                    <span class="post-nav-title"><%= page.next.title %></span>
+                </a>
+            <% } %>
+        </div>
+    </nav>
+    <% } %>
+
+    <% if (theme.valine && theme.valine.enable && page.comments !== false) { %>
+        <hr class="fhr">
+        <div id="vcomments"></div>
+    <% } %>
+</div>

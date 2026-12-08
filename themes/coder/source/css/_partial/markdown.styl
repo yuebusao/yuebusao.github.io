@@ -1,7 +1,7 @@
 .post-content {
     font-family: var(--font-sans);
     font-size: 15.5px;
-    line-height: 1.82;
+    line-height: 1.85;
     color: var(--text);
     word-wrap: break-word;
     overflow-wrap: anywhere;
@@ -15,7 +15,7 @@
     margin-bottom: 0 !important;
 }
 
-/* Headings */
+/* Pure Typographic Headings (no noisy # prefix) */
 .post-content h1,
 .post-content h2,
 .post-content h3,
@@ -24,53 +24,40 @@
 .post-content h6 {
     color: var(--text-strong);
     font-weight: 600;
-    line-height: 1.35;
-    margin-top: 1.8em;
+    line-height: 1.38;
+    letter-spacing: -0.015em;
+    margin-top: 2em;
     margin-bottom: 0.7em;
 }
 
-.post-content h1::before,
-.post-content h2::before,
-.post-content h3::before,
-.post-content h4::before {
-    content: "#";
-    padding-right: 8px;
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-weight: 600;
-    opacity: 0.85;
+.post-content h1 {
+    font-size: 1.55em;
 }
 
-.post-content h1 {
-    font-size: 1.65em;
+.post-content h2 {
+    font-size: 1.32em;
     padding-bottom: 0.3em;
     border-bottom: 1px solid var(--border);
 }
 
-.post-content h2 {
-    font-size: 1.38em;
-    padding-bottom: 0.25em;
-    border-bottom: 1px solid var(--border);
-}
-
 .post-content h3 {
-    font-size: 1.18em;
+    font-size: 1.14em;
 }
 
 .post-content h4 {
-    font-size: 1.04em;
+    font-size: 1.02em;
 }
 
 .post-content h5,
 .post-content h6 {
-    font-size: 0.95em;
+    font-size: 0.94em;
     color: var(--text-muted);
 }
 
-/* Paragraphs & text */
+/* Paragraphs & Inline Emphasis */
 .post-content p {
     margin-top: 0;
-    margin-bottom: 1.05em;
+    margin-bottom: 1.2em;
 }
 
 .post-content strong {
@@ -79,30 +66,27 @@
 }
 
 .post-content a {
-    color: var(--accent);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
+    color: var(--text-strong);
+    border-bottom: 1px solid var(--link-underline);
+    padding-bottom: 1px;
 }
 
 .post-content a:hover {
-    color: var(--accent-hover);
-    border-bottom-color: var(--accent-hover);
+    border-bottom-color: var(--text-strong);
 }
 
 .post-content hr {
-    margin: 26px 0;
+    margin: 32px 0;
     border: 0;
     border-top: 1px solid var(--border);
 }
 
-/* Blockquote */
+/* Quiet Monochrome Blockquote */
 .post-content blockquote {
-    margin: 0 0 1.2em;
-    padding: 0.75em 1.1em;
-    border-left: 3px solid var(--accent);
-    background-color: var(--quote-bg);
-    border-radius: 0 6px 6px 0;
-    color: var(--quote-text);
+    margin: 0 0 1.3em;
+    padding: 2px 0 2px 16px;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text-muted);
 }
 
 .post-content blockquote > :first-child {
@@ -117,12 +101,12 @@
 .post-content ul,
 .post-content ol {
     margin-top: 0;
-    margin-bottom: 1.1em;
-    padding-left: 1.8em;
+    margin-bottom: 1.2em;
+    padding-left: 1.6em;
 }
 
 .post-content li {
-    margin-bottom: 0.35em;
+    margin-bottom: 0.4em;
 }
 
 .post-content li > ul,
@@ -136,71 +120,79 @@
     display: block;
     max-width: 100%;
     height: auto;
-    margin: 16px auto;
-    border-radius: 6px;
+    margin: 24px auto;
+    border-radius: 4px;
     border: 1px solid var(--border);
-    box-shadow: var(--shadow);
 }
 
-/* Inline code */
+/* Understated Inline Code */
 .post-content code {
     font-family: var(--font-mono);
-    font-size: 0.86em;
+    font-size: 0.85em;
     background-color: var(--code-inline-bg);
-    color: var(--code-inline-color);
+    color: var(--text-strong);
+    border: 1px solid var(--border);
     border-radius: 4px;
-    padding: 0.16em 0.42em;
+    padding: 0.12em 0.38em;
     margin: 0 0.1em;
     word-break: break-word;
 }
 
-/* Code blocks (PrismJS) */
+/* Code Blocks (PrismJS) */
 .post-content pre {
     position: relative;
-    margin: 0 0 1.25em !important;
-    padding: 14px 16px !important;
+    margin: 0 0 1.4em !important;
+    padding: 16px 18px !important;
     background-color: var(--pre-bg) !important;
     border: 1px solid var(--pre-border);
-    border-radius: 8px;
+    border-radius: 6px;
     overflow-x: auto;
-    line-height: 1.6;
-    font-size: 13.5px;
+    font-family: var(--font-mono) !important;
+    line-height: 1.62 !important;
+    font-size: 13px !important;
 }
 
 .post-content pre.line-numbers {
-    padding-left: 3.4em !important;
+    padding-left: 3.3em !important;
 }
 
 .post-content pre code {
+    font-family: var(--font-mono) !important;
     background: transparent !important;
-    color: #d8dee9;
+    border: 0 !important;
+    color: #d8d8d8;
     padding: 0 !important;
     margin: 0 !important;
     border-radius: 0;
-    font-size: inherit;
+    font-size: inherit !important;
+    line-height: inherit !important;
     word-break: normal;
     white-space: pre;
 }
 
 .post-content pre .line-numbers-rows {
-    border-right-color: rgba(255, 255, 255, 0.12) !important;
+    border-right-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.post-content pre .line-numbers-rows > span:before {
+    color: #4f4f4f !important;
 }
 
 .code-copy-btn {
     position: absolute;
-    top: 8px;
-    right: 10px;
-    padding: 2px 9px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 5px;
-    background-color: rgba(30, 33, 39, 0.85);
-    color: #a8b3c7;
+    top: 10px;
+    right: 12px;
+    padding: 2px 7px;
+    border: 0;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #888;
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: 11px;
     line-height: 1.5;
     cursor: pointer;
     opacity: 0;
-    transition: opacity 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    transition: opacity 0.16s ease, color 0.16s ease, background-color 0.16s ease;
 }
 
 .post-content pre:hover .code-copy-btn,
@@ -210,20 +202,19 @@
 }
 
 .code-copy-btn:hover {
-    color: #fff;
-    border-color: var(--accent);
+    color: #f2f2f2;
+    background-color: rgba(255, 255, 255, 0.12);
 }
 
 .code-copy-btn.copied {
-    color: #7ee787;
-    border-color: #7ee787;
+    color: #a3e6b5;
 }
 
-/* Tables */
+/* Minimal Swiss Tables (horizontal rules only) */
 .post-content table {
     width: 100%;
     border-collapse: collapse;
-    margin: 0 0 1.25em;
+    margin: 0 0 1.4em;
     display: block;
     overflow-x: auto;
     font-size: 14px;
@@ -231,37 +222,32 @@
 
 .post-content table th,
 .post-content table td {
-    border: 1px solid var(--border);
-    padding: 8px 13px;
+    padding: 9px 14px 9px 0;
     text-align: left;
+    border-bottom: 1px solid var(--border);
 }
 
 .post-content table thead th {
-    background-color: var(--bg-elevated);
     color: var(--text-strong);
-    font-weight: 600;
-}
-
-.post-content table tbody tr:nth-child(2n) {
-    background-color: var(--bg-hover);
+    font-weight: 500;
+    border-bottom: 1px solid var(--border-strong);
 }
 
 /* Keyboard keys */
 .post-content kbd {
     display: inline-block;
-    padding: 2px 6px;
+    padding: 1px 6px;
     font-family: var(--font-mono);
     font-size: 12px;
-    line-height: 1.2;
     color: var(--text-strong);
-    background-color: var(--bg-elevated);
-    border: 1px solid var(--border);
+    background-color: var(--surface);
+    border: 1px solid var(--border-strong);
     border-radius: 4px;
 }
 
 /* Encrypted post box harmony */
 .post-content .hbe-container {
-    margin: 24px 0;
+    margin: 28px 0;
 }
 
 .post-content .hbe-input-field-default {

@@ -1,7 +1,7 @@
 # Theme Version
 Hexo: "2.1"
 
-# Language (set language: zh-Hans in root _config.yml)
+# Language
 language: zh-Hans
 
 # Site Title
@@ -31,9 +31,8 @@ favicon: /img/favicon1.ico
 
 # Navigation Menu
 menu:
-  关于我👀: /about
-  访问主站🎉: https://squirt1e.top
-  GitHub🐒: https://github.com/yuebusao
+  关于: /about
+  GitHub: https://github.com/yuebusao
 
 # Local Search
 search:
@@ -41,7 +40,7 @@ search:
   path: search.xml
   field: post
 
-# Valine Comments (enable after filling appId & appKey)
+# Valine Comments
 valine:
   enable: false
   appId:
@@ -49,8 +48,4 @@ valine:
 
 # Visitors Count (Busuanzi)
 counter:
-  enable: true
-
-# Code Highlight
-highlight:
   enable: true

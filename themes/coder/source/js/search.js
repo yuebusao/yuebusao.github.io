@@ -2,7 +2,7 @@
     'use strict';
 
     var cachedDatas = null;
-    var isFetching = false;
+    var fetchPromise = null;
 
     function escapeHtml(str) {
         return str
@@ -16,32 +16,34 @@
         return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
-    function loadSearchIndex(path, cb) {
-        if (cachedDatas) {
-            cb(cachedDatas);
-            return;
-        }
-        if (isFetching) return;
-        isFetching = true;
+    function loadSearchIndex() {
+        if (cachedDatas) return Promise.resolve(cachedDatas);
+        if (fetchPromise) return fetchPromise;
 
-        $.ajax({
-            url: path,
-            dataType: 'xml',
-            success: function (xmlResponse) {
-                cachedDatas = $('entry', xmlResponse).map(function () {
+        fetchPromise = fetch('/search.xml')
+            .then(function (res) { return res.text(); })
+            .then(function (xmlText) {
+                var doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+                var entries = Array.prototype.slice.call(doc.querySelectorAll('entry'));
+                cachedDatas = entries.map(function (entry) {
+                    var titleEl = entry.querySelector('title');
+                    var contentEl = entry.querySelector('content');
+                    var urlEl = entry.querySelector('url');
+                    var rawContent = contentEl ? contentEl.textContent : '';
                     return {
-                        title: $('title', this).text().trim() || 'Untitled',
-                        content: $('content', this).text().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
-                        url: $('url', this).text().trim()
+                        title: titleEl ? titleEl.textContent.trim() : 'Untitled',
+                        content: rawContent.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+                        url: urlEl ? urlEl.textContent.trim() : '#'
                     };
-                }).get();
-                isFetching = false;
-                cb(cachedDatas);
-            },
-            error: function () {
-                isFetching = false;
-            }
-        });
+                });
+                return cachedDatas;
+            })
+            .catch(function () {
+                fetchPromise = null;
+                return [];
+            });
+
+        return fetchPromise;
     }
 
     function renderResults(query, datas, resultEl) {
@@ -69,12 +71,13 @@
             if (matched) {
                 var snippet = '';
                 if (firstPos >= 0) {
-                    var start = Math.max(0, firstPos - 28);
-                    var end = Math.min(data.content.length, start + 110);
-                    snippet = (start > 0 ? '...' : '') + data.content.slice(start, end) + (end < data.content.length ? '...' : '');
+                    var start = Math.max(0, firstPos - 24);
+                    var end = Math.min(data.content.length, start + 96);
+                    snippet = (start > 0 ? '…' : '') + data.content.slice(start, end) + (end < data.content.length ? '…' : '');
                 } else {
-                    snippet = data.content.slice(0, 100) + (data.content.length > 100 ? '...' : '');
+                    snippet = data.content.slice(0, 88) + (data.content.length > 88 ? '…' : '');
                 }
+
                 var safeTitle = escapeHtml(data.title);
                 var safeSnippet = escapeHtml(snippet);
                 keywords.forEach(function (kw) {
@@ -85,43 +88,55 @@
 
                 items.push(
                     '<li>' +
-                        '<a href="' + escapeHtml(data.url) + '" class="search-result-title">' + safeTitle + '</a>' +
-                        (safeSnippet ? '<p class="search-result-snippet">' + safeSnippet + '</p>' : '') +
+                        '<a href="' + escapeHtml(data.url) + '" class="search-result-link">' +
+                            '<span class="search-result-title">' + safeTitle + '</span>' +
+                            (safeSnippet ? '<span class="search-result-snippet">' + safeSnippet + '</span>' : '') +
+                        '</a>' +
                     '</li>'
                 );
             }
         });
 
         if (items.length === 0) {
-            resultEl.innerHTML = '<div class="search-result-panel"><p class="local-search-empty">没有找到匹配的文章，换个关键词试试吧。</p></div>';
+            resultEl.innerHTML = '<div class="search-result-panel"><p class="local-search-empty">未找到匹配内容</p></div>';
             return;
         }
 
         resultEl.innerHTML =
             '<div class="search-result-panel">' +
-                '<div class="search-result-header">找到 ' + items.length + ' 篇相关文章</div>' +
                 '<ul class="search-result-list">' + items.join('') + '</ul>' +
             '</div>';
     }
 
     function initSearch() {
+        var toggleBtn = document.getElementById('search-toggle');
+        var drawer = document.getElementById('search-drawer');
         var input = document.getElementById('local-search-input');
         var resultEl = document.getElementById('local-search-result');
         var clearBtn = document.getElementById('local-search-clear');
-        if (!input || !resultEl) return;
+        if (!toggleBtn || !drawer || !input || !resultEl) return;
 
-        function clearSearch() {
+        function openSearch() {
+            drawer.hidden = false;
+            toggleBtn.setAttribute('aria-expanded', 'true');
+            input.focus();
+            loadSearchIndex();
+        }
+
+        function closeSearch() {
             input.value = '';
             resultEl.innerHTML = '';
             if (clearBtn) clearBtn.hidden = true;
+            drawer.hidden = true;
+            toggleBtn.setAttribute('aria-expanded', 'false');
         }
 
-        input.addEventListener('focus', function () {
-            loadSearchIndex('/search.xml', function (datas) {
-                if (input.value.trim()) {
-                    renderResults(input.value, datas, resultEl);
-                }
-            });
+        toggleBtn.addEventListener('click', function () {
+            if (drawer.hidden) {
+                openSearch();
+            } else {
+                closeSearch();
+            }
         });
 
         input.addEventListener('input', function () {
@@ -131,15 +146,14 @@
                 resultEl.innerHTML = '';
                 return;
             }
-            loadSearchIndex('/search.xml', function (datas) {
+            loadSearchIndex().then(function (datas) {
                 renderResults(val, datas, resultEl);
             });
         });
 
         input.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
-                clearSearch();
-                input.blur();
+                closeSearch();
             } else if (e.key === 'Enter') {
                 e.preventDefault();
             }
@@ -147,15 +161,17 @@
 
         if (clearBtn) {
             clearBtn.addEventListener('click', function () {
-                clearSearch();
+                input.value = '';
+                resultEl.innerHTML = '';
+                clearBtn.hidden = true;
                 input.focus();
             });
         }
 
-        document.addEventListener('click', function (e) {
-            var wrap = document.querySelector('.site-search-wrap');
-            if (wrap && !wrap.contains(e.target)) {
-                resultEl.innerHTML = '';
+        document.addEventListener('keydown', function (e) {
+            if (e.key === '/' && document.activeElement && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+                e.preventDefault();
+                openSearch();
             }
         });
     }

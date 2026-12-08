@@ -1,31 +1,64 @@
-<div class="hd nav-wrap">
-    <ol class="breadcrumb">
+<header class="hd site-header">
+    <div class="header-identity">
+        <a href="<%- url_for('/') %>" class="avatar-link" aria-label="返回首页">
+            <%- image_tag(theme.gender, {class: 'logopng', alt: theme.author || 'avatar'}) %>
+        </a>
+        <div class="identity-text">
+            <a href="<%- url_for('/') %>" class="logot"><%= theme.logo_title %></a>
+            <% if (theme.words) { %>
+                <p class="words"><%= theme.words %></p>
+            <% } %>
+        </div>
+    </div>
+
+    <nav class="header-nav" aria-label="主导航">
         <% for (var name in theme.menu) { %>
             <% var menuUrl = theme.menu[name]; %>
             <% var isExternal = /^https?:\/\//i.test(menuUrl); %>
-            <li>
-                <a class="ba" href="<%- url_for(menuUrl) %>"<% if (isExternal) { %> target="_blank" rel="noopener noreferrer"<% } %>><%= name %></a>
-            </li>
+            <a class="nav-link" href="<%- url_for(menuUrl) %>"<% if (isExternal) { %> target="_blank" rel="noopener noreferrer"<% } %>><%= name %></a>
         <% } %>
-    </ol>
 
-    <% if (theme.search && theme.search.enable) { %>
-    <div class="site-search-wrap">
-        <form class="site-search-form" id="search-form" onsubmit="return false;">
-            <i class="fa fa-search" id="search-logo" aria-hidden="true"></i>
-            <input
-                type="text"
-                id="local-search-input"
-                class="st-search-input"
-                placeholder="<%= __('local_search.input_placeholder') || '搜索文章...' %>"
-                autocomplete="off"
-                aria-label="搜索文章"
-            />
-            <button type="button" id="local-search-clear" class="search-clear-btn" aria-label="清空搜索" hidden>&times;</button>
-        </form>
-        <div id="local-search-result" class="local-search-result-cls"></div>
-    </div>
-    <% } %>
+        <% if (theme.search && theme.search.enable) { %>
+        <button type="button" id="search-toggle" class="icon-btn" title="搜索 (/)" aria-label="搜索文章" aria-expanded="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+            </svg>
+        </button>
+        <% } %>
 
-    <hr class="nav-divider">
+        <button type="button" id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <line x1="12" y1="2" x2="12" y2="4.5"></line>
+                <line x1="12" y1="19.5" x2="12" y2="22"></line>
+                <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+                <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+                <line x1="2" y1="12" x2="4.5" y2="12"></line>
+                <line x1="19.5" y1="12" x2="22" y2="12"></line>
+                <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+                <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+            </svg>
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+    </nav>
+</header>
+
+<% if (theme.search && theme.search.enable) { %>
+<div class="hd site-search-wrap" id="search-drawer" hidden>
+    <form class="site-search-form" id="search-form" onsubmit="return false;">
+        <input
+            type="text"
+            id="local-search-input"
+            class="st-search-input"
+            placeholder="输入关键词检索文章，按 Esc 关闭"
+            autocomplete="off"
+            aria-label="搜索文章"
+        />
+        <button type="button" id="local-search-clear" class="search-clear-btn" aria-label="清空" hidden>&times;</button>
+    </form>
+    <div id="local-search-result" class="local-search-result-cls"></div>
 </div>
+<% } %>
